@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gregory Archive — Slide Collection</title>
+<meta name="description" content="Browse, search and visualize the Timothy E. Gregory slide archive: 31,000+ photographs of Greece, Byzantium and the Mediterranean.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gregory Archive">
+<meta property="og:title" content="Gregory Archive — Slide Collection">
+<meta property="og:description" content="Browse, search and visualize the Timothy E. Gregory slide archive: 31,000+ photographs of Greece, Byzantium and the Mediterranean.">
+<meta property="og:url" content="https://tregodan-msu.github.io/gregoryarchive/browse/">
+<link rel="preconnect" href="https://gregoryslides.s3.amazonaws.com">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+<link rel="stylesheet" href="../css/app.css?v=2a70fce9e0">
+<style>:root { --accent: #9a4f24; --accent-ink: #7a3c18; --accent-soft: #f3e6dc }</style>
+<script src="../config.js?v=2a70fce9e0"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" id="brand" href="#"><span class="brand-mark">Γ</span><span><b>Gregory Archive</b><small>Slide Collection</small></span></a>
+  <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+    <input id="q" type="search" placeholder="Search titles, subjects, places, boxes…" autocomplete="off" aria-label="Search the archive"><button type="button" id="ft" class="ftbtn" hidden aria-pressed="false" title="Search what is written on the cards and pages too">Full text</button></div>
+  <nav class="views" id="views" aria-label="Views"></nav>
+  
+</header>
+
+<div class="typebar" id="typebar" hidden></div>
+<div class="fbar" id="fbar">
+  <div class="filters" id="filters"></div>
+  <div class="bar-right">
+    <div class="count" id="count">Loading…</div>
+    <label class="ctl" id="byCtl" hidden>by <select id="by" aria-label="Shelves by"></select></label>
+    <label class="ctl" id="sortCtl"><select id="sort" aria-label="Sort"></select></label>
+    <label class="ctl" id="sizeCtl" title="Card size"><input type="range" id="size" min="120" max="360" step="20" value="200" aria-label="Card size"></label>
+    <button class="btn" id="colsBtn" aria-expanded="false" aria-controls="cols" hidden>Columns</button>
+    <div class="menu"><button class="btn" id="exportBtn">Export</button>
+      <div class="menu-pop right" id="exportMenu" hidden>
+        <button data-x="table" hidden>Download this table, columns as shown (CSV)</button>
+        <button data-x="csv">Download what’s shown (CSV)</button>
+        <button data-x="json">Download what’s shown (JSON)</button>
+        <button data-x="csvAll">Download all records (CSV)</button>
+        <button data-x="jsonAll">Download all records (JSON)</button>
+        <button data-x="link">Copy link to this view</button>
+      </div></div>
+  </div>
+</div>
+<div class="chips" id="chips" aria-label="Filters that are on" hidden></div>
+<div class="pop" id="pop" hidden></div>
+<div class="mega" id="mega" role="dialog" aria-label="All filters" hidden></div>
+<div class="cpanel" id="cols" role="dialog" aria-label="Columns of the table" hidden></div>
+
+<p class="sr" id="said" role="status"></p>
+<main class="view" id="view" tabindex="-1"><noscript><style>.loading-big{display:none}</style><div style="max-width:44em;margin:0 auto;padding:24px"><h1>Gregory Archive</h1><p>The gallery, table, map and charts on this page need JavaScript. The records are also in plain files that do not:</p><ul><li><a href="../data/archive.json">Every record (JSON)</a></li></ul></div></noscript><div class="loading-big"><div class="spinner"></div><p>Loading the archive…</p></div></main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" defer></script>
+<script type="module" src="../js/app.js?v=2a70fce9e0"></script>
+</body>
+</html>
